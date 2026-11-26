@@ -5,7 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 router = APIRouter(tags=["health"])
 
 
-@router.get("/health")
+@router.get("/health", response_model=None)
 async def health(request: Request) -> dict[str, str] | JSONResponse:
     try:
         await request.app.state.database.ping()

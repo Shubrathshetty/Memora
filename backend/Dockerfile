@@ -6,7 +6,7 @@ COPY pyproject.toml ./
 COPY app ./app
 COPY alembic.ini ./
 COPY alembic ./alembic
-RUN pip install --no-cache-dir .
+RUN pip install --retries 5 --timeout 60 --no-cache-dir .
 
 EXPOSE 8000
 
