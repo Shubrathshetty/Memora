@@ -31,7 +31,9 @@ def register_exception_handlers(app: FastAPI) -> None:
         return error_response(exc.status_code, exc.code, exc.message)
 
     @app.exception_handler(StarletteHTTPException)
-    async def http_exception_handler(_request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    async def http_exception_handler(
+        _request: Request, exc: StarletteHTTPException
+    ) -> JSONResponse:
         code = "http_error"
         if exc.status_code == 401:
             code = "unauthorized"
@@ -53,11 +55,11 @@ def register_exception_handlers(app: FastAPI) -> None:
         _request: Request, exc: RequestValidationError
     ) -> JSONResponse:
         first_error = exc.errors()[0] if exc.errors() else None
-        message = (
-            f"Validation error at {'.'.join(str(x) for x in first_error['loc'])}: {first_error['msg']}"
-            if first_error
-            else "Invalid request parameters"
-        )
+        if first_error:
+            loc = ".".join(str(x) for x in first_error["loc"])
+            message = f"Validation error at {loc}: {first_error['msg']}"
+        else:
+            message = "Invalid request parameters"
         return error_response(422, "validation_error", message)
 
 

@@ -104,9 +104,7 @@ async def validate_api_key(session: AsyncSession, raw_key: str) -> ApiKey:
     if api_key.expires_at is not None and api_key.expires_at <= now:
         raise ApiError(401, "unauthorized", "Invalid, revoked, or expired API key")
 
-    await session.execute(
-        update(ApiKey).where(ApiKey.id == api_key.id).values(last_used_at=now)
-    )
+    await session.execute(update(ApiKey).where(ApiKey.id == api_key.id).values(last_used_at=now))
     await session.commit()
     return api_key
 

@@ -28,9 +28,7 @@ async def test_route_auth_enumeration(app_instance) -> None:
             if (method, route.path) in PUBLIC_ROUTES:
                 continue
 
-            dep_names = {
-                getattr(dep.call, "__name__", "") for dep in route.dependant.dependencies
-            }
+            dep_names = {getattr(dep.call, "__name__", "") for dep in route.dependant.dependencies}
             assert dep_names & auth_dep_names, (
                 f"Route {method} {route.path} is missing an auth dependency"
             )

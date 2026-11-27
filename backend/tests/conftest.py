@@ -52,7 +52,9 @@ async def client(app_instance) -> AsyncGenerator[AsyncClient]:
 async def two_namespaces(client: AsyncClient) -> dict[str, dict[str, str]]:
     admin_headers = {"X-Admin-Token": TEST_ADMIN_TOKEN}
 
-    ns_a_resp = await client.post("/v1/namespaces", json={"name": "ns-alpha"}, headers=admin_headers)
+    ns_a_resp = await client.post(
+        "/v1/namespaces", json={"name": "ns-alpha"}, headers=admin_headers
+    )
     assert ns_a_resp.status_code == 201
     ns_a = ns_a_resp.json()
 

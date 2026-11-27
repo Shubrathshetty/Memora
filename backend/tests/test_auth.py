@@ -55,15 +55,14 @@ async def test_auth_rejects_missing_invalid_revoked_and_expired_keys(
     client: AsyncClient,
 ) -> None:
     admin_headers = {"X-Admin-Token": TEST_ADMIN_TOKEN}
-    ns = (await client.post("/v1/namespaces", json={"name": "ns-auth"}, headers=admin_headers)).json()
+    ns_resp = await client.post("/v1/namespaces", json={"name": "ns-auth"}, headers=admin_headers)
+    ns = ns_resp.json()
 
     # Missing credentials -> 401
     assert (await client.get("/v1/keys")).status_code == 401
 
     # Invalid scheme -> 401
-    assert (
-        await client.get("/v1/keys", headers={"Authorization": "Basic abc"})
-    ).status_code == 401
+    assert (await client.get("/v1/keys", headers={"Authorization": "Basic abc"})).status_code == 401
 
     # Invalid key -> 401
     assert (
@@ -118,7 +117,8 @@ async def test_admin_can_revoke_any_key(
     assert resp.status_code == 200
     assert resp.json()["is_revoked"] is True
 
-    assert (await client.get("/v1/keys", headers={"Authorization": f"Bearer {key_a}"})).status_code == 401
+    revoked_check = await client.get("/v1/keys", headers={"Authorization": f"Bearer {key_a}"})
+    assert revoked_check.status_code == 401
 
 
 @pytest.mark.asyncio
