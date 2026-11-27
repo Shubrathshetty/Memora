@@ -7,6 +7,12 @@ from app.schemas.api_key import (
     SessionResponse,
 )
 from app.schemas.common import ErrorDetail, ErrorResponse
+from app.schemas.memory import (
+    MemoryCreate,
+    MemoryListResponse,
+    MemoryResponse,
+    MemoryUpdate,
+)
 from app.schemas.namespace import NamespaceCreate, NamespaceResponse
 
 __all__ = [
@@ -16,6 +22,10 @@ __all__ = [
     "ApiKeyRevokeResponse",
     "ErrorDetail",
     "ErrorResponse",
+    "MemoryCreate",
+    "MemoryListResponse",
+    "MemoryResponse",
+    "MemoryUpdate",
     "NamespaceCreate",
     "NamespaceResponse",
     "SessionCreateRequest",

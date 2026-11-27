@@ -10,7 +10,9 @@ requires-python = ">=3.13"
 dependencies = [
     "alembic==1.16.1",
     "asyncpg==0.30.0",
+    "fastembed>=0.4.0",
     "fastapi==0.115.12",
+    "pgvector>=0.3.0",
     "pydantic==2.11.5",
     "pydantic-settings==2.9.1",
     "SQLAlchemy[asyncio]==2.0.41",
@@ -26,11 +28,19 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["app", "app.api", "app.middleware", "app.models", "app.schemas", "app.services"]
+packages = [
+    "app",
+    "app.api",
+    "app.middleware",
+    "app.models",
+    "app.schemas",
+    "app.services",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.ruff]
