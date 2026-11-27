@@ -131,12 +131,4 @@ See the scripted demo scenario in `backend/tests/demo/` (Checkpoint 7) which exe
 - Multi-user accounts and RBAC
 - Multilingual embedding model
 
-## Documentation
-
-| File | Purpose |
-|---|---|
-| [AGENTS.md](AGENTS.md) | Agent development rules |
-| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Checkpoint status, results, task list |
-| [DECISIONS.md](DECISIONS.md) | Architecture decisions and rationale |
-| [SECURITY.md](SECURITY.md) | Threat model and security controls |
-| [.env.example](.env.example) | Environment variable template |
+ 

@@ -26,7 +26,7 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["app", "app.api", "app.middleware"]
+packages = ["app", "app.api", "app.middleware", "app.models", "app.schemas", "app.services"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
