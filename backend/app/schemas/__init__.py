@@ -7,6 +7,12 @@ from app.schemas.api_key import (
     SessionResponse,
 )
 from app.schemas.common import ErrorDetail, ErrorResponse
+from app.schemas.compaction import (
+    CompactionDryRunResponse,
+    CompactionRequest,
+    CompactionRunAudit,
+    CompactionRunResponse,
+)
 from app.schemas.memory import (
     MemoryCreate,
     MemoryListResponse,
@@ -21,6 +27,10 @@ __all__ = [
     "ApiKeyCreatedResponse",
     "ApiKeyResponse",
     "ApiKeyRevokeResponse",
+    "CompactionDryRunResponse",
+    "CompactionRequest",
+    "CompactionRunAudit",
+    "CompactionRunResponse",
     "ErrorDetail",
     "ErrorResponse",
     "MemoryCreate",

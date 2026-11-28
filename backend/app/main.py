@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.compaction import router as compaction_router
 from app.api.health import router as health_router
 from app.api.keys import router as keys_router
 from app.api.memories import router as memories_router
@@ -62,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(namespaces_router)
     app.include_router(keys_router)
     app.include_router(session_router)
+    app.include_router(compaction_router)
     app.include_router(search_router)
     app.include_router(memories_router)
     return app

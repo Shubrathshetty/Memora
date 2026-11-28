@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 from sqlalchemy import delete, func, select, text, update
 
 from app.middleware.error_handler import ApiError
+from app.models.compaction import CompactionRun, CompactionSource
 from app.models.memory import Memory
 from app.services.embedding import embed_text
 
@@ -252,6 +253,38 @@ async def delete_memory(
     # Verify it exists and is not expired
     await get_memory(session, memory_id, namespace_id)
 
+    # 1. Find all compaction_sources where source_memory_id = memory_id
+    source_refs_stmt = select(CompactionSource.summary_memory_id).where(
+        CompactionSource.source_memory_id == memory_id
+    )
+    summary_ids = set((await session.execute(source_refs_stmt)).scalars().all())
+
+    if summary_ids:
+        # 2. Mark compaction_runs as invalidated before deleting summaries
+        #    (FK summary_memory_id is ON DELETE SET NULL)
+        await session.execute(
+            update(CompactionRun)
+            .where(
+                CompactionRun.namespace_id == namespace_id,
+                CompactionRun.summary_memory_id.in_(summary_ids),
+            )
+            .values(status="invalidated")
+        )
+
+        # 3. Delete all compaction_sources for those summaries
+        await session.execute(
+            delete(CompactionSource).where(CompactionSource.summary_memory_id.in_(summary_ids))
+        )
+
+        # 4. Hard-delete all summary memories
+        await session.execute(
+            delete(Memory).where(
+                Memory.id.in_(summary_ids),
+                Memory.namespace_id == namespace_id,
+            )
+        )
+
+    # 5. Delete the original memory
     stmt = delete(Memory).where(
         Memory.id == memory_id,
         Memory.namespace_id == namespace_id,

@@ -6,7 +6,8 @@ class Base(DeclarativeBase):
 
 
 from app.models.api_key import ApiKey  # noqa: E402
+from app.models.compaction import CompactionRun, CompactionSource  # noqa: E402
 from app.models.memory import Memory  # noqa: E402
 from app.models.namespace import Namespace  # noqa: E402
 
-__all__ = ["ApiKey", "Base", "Memory", "Namespace"]
+__all__ = ["ApiKey", "Base", "CompactionRun", "CompactionSource", "Memory", "Namespace"]
