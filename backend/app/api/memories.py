@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, Query
+from fastapi.responses import Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.memory import (
@@ -128,10 +129,11 @@ async def update_memory_endpoint(
     return MemoryResponse.model_validate(memory)
 
 
-@router.delete("/{memory_id}", status_code=204)
+@router.delete("/{memory_id}", response_model=None)
 async def delete_memory_endpoint(
     memory_id: uuid.UUID,
     auth: AuthContext = Depends(require_auth),
     session: AsyncSession = Depends(get_db_session),
-) -> None:
+) -> Response:
     await delete_memory(session, memory_id, auth.namespace_id)
+    return Response(status_code=204)

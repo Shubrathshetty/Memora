@@ -8,8 +8,6 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from httpx import AsyncClient
 
-from tests.conftest import TEST_ADMIN_TOKEN
-
 
 @pytest.fixture
 def auth_headers_a(two_namespaces: dict) -> dict[str, str]:
@@ -342,9 +340,7 @@ async def test_memory_namespace_isolation(
 
 
 @pytest.mark.asyncio
-async def test_list_memories_filter_by_category(
-    client: AsyncClient, auth_headers_a: dict
-) -> None:
+async def test_list_memories_filter_by_category(client: AsyncClient, auth_headers_a: dict) -> None:
     await client.post(
         "/v1/memories",
         json={"title": "Cat A", "content": "Content A", "category": "work"},
