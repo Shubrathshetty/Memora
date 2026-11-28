@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q-01",
+    "query": "which database engine did we pick?",
+    "expected_keys": ["mem-01"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-02",
+    "query": "pgvector tsvector PostgreSQL 16",
+    "expected_keys": ["mem-01"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-03",
+    "query": "how are secret bearer tokens hashed and stored?",
+    "expected_keys": ["mem-02"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-04",
+    "query": "HttpOnly SameSite cookie cross-site request forgery",
+    "expected_keys": ["mem-03"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-05",
+    "query": "what Python web framework powers the REST API?",
+    "expected_keys": ["mem-04"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-06",
+    "query": "sliding window throttling requests per minute",
+    "expected_keys": ["mem-05"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-07",
+    "query": "alembic upgrade head schema migrations",
+    "expected_keys": ["mem-06"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-08",
+    "query": "why avoid PyTorch for vector generation on CPU?",
+    "expected_keys": ["mem-07"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-09",
+    "query": "Reciprocal Rank Fusion k=60",
+    "expected_keys": ["mem-08"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-10",
+    "query": "which ports do Postgres and test-db listen on in containers?",
+    "expected_keys": ["mem-09"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-11",
+    "query": "maximum HTTP body upload size 413",
+    "expected_keys": ["mem-10"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-12",
+    "query": "what happens to summaries when an original memory is removed?",
+    "expected_keys": ["mem-11"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-13",
+    "query": "memory_pointers ptr_ binary blobs",
+    "expected_keys": ["mem-12"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-14",
+    "query": "which browser origins are permitted by CORS?",
+    "expected_keys": ["mem-13"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-15",
+    "query": "what screens are in the React dashboard?",
+    "expected_keys": ["mem-14"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-16",
+    "query": "how is tenant data separated so agents cannot read other namespaces?",
+    "expected_keys": ["mem-17"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-17",
+    "query": "when should we create an HNSW index?",
+    "expected_keys": ["mem-18"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-18",
+    "query": "compaction without calling an external LLM",
+    "expected_keys": ["mem-19"],
+    "type": "hybrid"
+  },
+  {
+    "id": "q-19",
+    "query": "bindparams SQLAlchemy injection",
+    "expected_keys": ["mem-21"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-20",
+    "query": "how does the health check endpoint test Postgres?",
+    "expected_keys": ["mem-22"],
+    "type": "semantic"
+  },
+  {
+    "id": "q-21",
+    "query": "X-Admin-Token constant-time",
+    "expected_keys": ["mem-24"],
+    "type": "keyword"
+  },
+  {
+    "id": "q-22",
+    "query": "preventing XSS and script injection in the UI",
+    "expected_keys": ["mem-28"],
+    "type": "semantic"
+  }
+]

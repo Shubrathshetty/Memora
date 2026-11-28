@@ -14,6 +14,7 @@ from app.schemas.memory import (
     MemoryUpdate,
 )
 from app.schemas.namespace import NamespaceCreate, NamespaceResponse
+from app.schemas.search import SearchRequest, SearchResponse, SearchResultItem
 
 __all__ = [
     "ApiKeyCreate",
@@ -28,6 +29,9 @@ __all__ = [
     "MemoryUpdate",
     "NamespaceCreate",
     "NamespaceResponse",
+    "SearchRequest",
+    "SearchResponse",
+    "SearchResultItem",
     "SessionCreateRequest",
     "SessionResponse",
 ]

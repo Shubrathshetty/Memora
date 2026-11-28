@@ -7,12 +7,14 @@ from app.api.health import router as health_router
 from app.api.keys import router as keys_router
 from app.api.memories import router as memories_router
 from app.api.namespaces import router as namespaces_router
+from app.api.search import router as search_router
 from app.api.session import router as session_router
 from app.config import Settings, get_settings
 from app.database import Database
 from app.middleware.error_handler import ErrorEnvelopeMiddleware, register_exception_handlers
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.request_size import RequestSizeLimitMiddleware
+from app.services.embedding import load_model
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -24,6 +26,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.database = database
         app.state.settings = app_settings
         await database.ping()
+        load_model()
+        app.state.embedding_loaded = True
         try:
             yield
         finally:
@@ -58,5 +62,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(namespaces_router)
     app.include_router(keys_router)
     app.include_router(session_router)
+    app.include_router(search_router)
     app.include_router(memories_router)
     return app

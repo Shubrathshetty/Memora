@@ -24,6 +24,11 @@ def _get_model():
     return _model
 
 
+def load_model() -> None:
+    """Preload the fastembed model (called at application startup)."""
+    _get_model()
+
+
 def embed_text(text: str) -> list[float]:
     """Generate a 384-dim embedding for a single text string."""
     model = _get_model()

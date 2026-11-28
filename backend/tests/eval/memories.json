@@ -1,0 +1,258 @@
+[
+  {
+    "key": "mem-01",
+    "title": "PostgreSQL with pgvector selected for storage",
+    "content": "We chose PostgreSQL 16 paired with the pgvector extension so we can run relational queries, full-text tsvector search, and 384-dimensional vector similarity in one ACID database.",
+    "tags": ["database", "architecture", "pgvector"],
+    "category": "decision",
+    "importance": 0.9
+  },
+  {
+    "key": "mem-02",
+    "title": "API key format and SHA-256 hashing",
+    "content": "Every API key uses the memora_ prefix followed by 32 urlsafe random bytes. Only the SHA-256 hex digest and a 10-character prefix are persisted in PostgreSQL.",
+    "tags": ["security", "auth", "api-keys"],
+    "category": "security",
+    "importance": 0.9
+  },
+  {
+    "key": "mem-03",
+    "title": "Session cookie CSRF protection",
+    "content": "Browser dashboard requests authenticate via an HttpOnly SameSite=Strict cookie signed with HMAC-SHA256. Mutating endpoints require the X-Requested-With: XMLHttpRequest header.",
+    "tags": ["security", "csrf", "cookies"],
+    "category": "security",
+    "importance": 0.8
+  },
+  {
+    "key": "mem-04",
+    "title": "FastAPI chosen for backend web framework",
+    "content": "The backend API is built with FastAPI and Uvicorn using async SQLAlchemy and asyncpg for non-blocking database I/O.",
+    "tags": ["backend", "fastapi", "python"],
+    "category": "architecture",
+    "importance": 0.7
+  },
+  {
+    "key": "mem-05",
+    "title": "Sliding window rate limiter configuration",
+    "content": "In-memory sliding-window rate limiting caps general endpoints at 120 requests per minute, embedding routes at 30 per minute, and compaction at 5 per minute.",
+    "tags": ["rate-limit", "middleware", "security"],
+    "category": "operations",
+    "importance": 0.7
+  },
+  {
+    "key": "mem-06",
+    "title": "Alembic handles database schema migrations",
+    "content": "Database DDL changes are versioned in Alembic migration scripts under backend/alembic/versions and applied with alembic upgrade head.",
+    "tags": ["database", "migrations", "alembic"],
+    "category": "operations",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-07",
+    "title": "ONNX fastembed model for CPU embeddings",
+    "content": "Sentence embeddings are generated locally on CPU using fastembed and ONNX Runtime instead of PyTorch to keep container images small and avoid GPU requirements.",
+    "tags": ["embeddings", "ml", "onnx"],
+    "category": "architecture",
+    "importance": 0.8
+  },
+  {
+    "key": "mem-08",
+    "title": "Reciprocal Rank Fusion parameters",
+    "content": "Hybrid retrieval merges the top-50 full-text candidates and top-50 cosine-distance candidates using Reciprocal Rank Fusion with k=60 and a 10% importance tie-breaker.",
+    "tags": ["search", "rrf", "ranking"],
+    "category": "architecture",
+    "importance": 0.85
+  },
+  {
+    "key": "mem-09",
+    "title": "Docker Compose local development stack",
+    "content": "Docker Compose orchestrates the primary Postgres container on port 5432, an isolated test-db container on port 5433, and the FastAPI backend on port 8000.",
+    "tags": ["docker", "devops", "local-dev"],
+    "category": "operations",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-10",
+    "title": "Request payload size cap",
+    "content": "Middleware rejects HTTP request bodies larger than 1 MiB (1048576 bytes) with HTTP 413 Payload Too Large before JSON parsing.",
+    "tags": ["security", "middleware", "limits"],
+    "category": "security",
+    "importance": 0.65
+  },
+  {
+    "key": "mem-11",
+    "title": "Hard deletion cascade for memory compaction",
+    "content": "Deleting a source memory must permanently remove any derived summary memories and invalidate the associated compaction_runs record inside one atomic transaction.",
+    "tags": ["compaction", "deletion", "privacy"],
+    "category": "decision",
+    "importance": 0.9
+  },
+  {
+    "key": "mem-12",
+    "title": "Short-lived binary pointers for large artifacts",
+    "content": "Large binary blobs and temporary payloads are stored in memory_pointers with ptr_ identifiers and strict TTL expiration rather than bloating vector memory rows.",
+    "tags": ["pointers", "storage", "ttl"],
+    "category": "architecture",
+    "importance": 0.7
+  },
+  {
+    "key": "mem-13",
+    "title": "CORS allowlist policy",
+    "content": "Cross-Origin Resource Sharing only permits origins explicitly configured in MEMORA_CORS_ALLOWED_ORIGINS such as http://localhost:5173 for the Vite dev server.",
+    "tags": ["cors", "security", "frontend"],
+    "category": "security",
+    "importance": 0.7
+  },
+  {
+    "key": "mem-14",
+    "title": "React and TypeScript dashboard plan",
+    "content": "The web UI will be built with React, TypeScript, and Vite featuring four screens: Memories, Search, Keys, and Pointers.",
+    "tags": ["frontend", "react", "typescript"],
+    "category": "architecture",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-15",
+    "title": "Ruff used for Python linting and formatting",
+    "content": "Code style and import sorting in the backend are enforced using ruff check and ruff format with a 100-character line length targeting Python 3.13.",
+    "tags": ["tooling", "linting", "python"],
+    "category": "operations",
+    "importance": 0.4
+  },
+  {
+    "key": "mem-16",
+    "title": "Structured JSON error envelope",
+    "content": "All API errors return a consistent JSON object containing an error field with machine-readable code and human-readable message strings.",
+    "tags": ["api", "errors", "middleware"],
+    "category": "architecture",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-17",
+    "title": "Namespace isolation enforced in queries",
+    "content": "Every memory, key, pointer, and compaction query filters explicitly by the authenticated namespace_id from AuthContext, returning 404 for cross-tenant IDs.",
+    "tags": ["multi-tenancy", "isolation", "security"],
+    "category": "security",
+    "importance": 0.95
+  },
+  {
+    "key": "mem-18",
+    "title": "HNSW vector index deferred for MVP",
+    "content": "Exact sequential cosine scan is used initially; an HNSW index should be added only when a namespace grows past 10000 memories and p95 latency exceeds 200ms.",
+    "tags": ["pgvector", "performance", "indexing"],
+    "category": "decision",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-19",
+    "title": "Deterministic fallback summarizer for compaction",
+    "content": "The default Summarizer implementation groups memories by category and concatenates truncated excerpts deterministically without calling an external LLM.",
+    "tags": ["compaction", "summarizer", "llm"],
+    "category": "architecture",
+    "importance": 0.75
+  },
+  {
+    "key": "mem-20",
+    "title": "Memory TTL expiration semantics",
+    "content": "Memories with an expires_at timestamp in the past are automatically excluded from list, get, and search responses.",
+    "tags": ["ttl", "expiry", "memories"],
+    "category": "behavior",
+    "importance": 0.7
+  },
+  {
+    "key": "mem-21",
+    "title": "Parameterized SQL prevents injection",
+    "content": "All database queries use SQLAlchemy ORM expressions or bound parameters via bindparams so untrusted search strings can never alter SQL syntax.",
+    "tags": ["sql-injection", "security", "database"],
+    "category": "security",
+    "importance": 0.85
+  },
+  {
+    "key": "mem-22",
+    "title": "Health endpoint verifies database connectivity",
+    "content": "GET /health executes SELECT 1 against PostgreSQL and returns HTTP 200 when healthy or HTTP 503 if the database connection fails.",
+    "tags": ["health", "monitoring", "ops"],
+    "category": "operations",
+    "importance": 0.55
+  },
+  {
+    "key": "mem-23",
+    "title": "Pytest asyncio real database testing",
+    "content": "Integration tests run with pytest-asyncio against the real pgvector test-db container without mocking SQLAlchemy sessions.",
+    "tags": ["testing", "pytest", "postgres"],
+    "category": "operations",
+    "importance": 0.6
+  },
+  {
+    "key": "mem-24",
+    "title": "Admin token protects namespace provisioning",
+    "content": "Creating new namespaces and issuing initial API keys requires the X-Admin-Token header verified via constant-time hmac.compare_digest.",
+    "tags": ["admin", "auth", "provisioning"],
+    "category": "security",
+    "importance": 0.8
+  },
+  {
+    "key": "mem-25",
+    "title": "Metadata JSONB field size limit",
+    "content": "Custom JSON metadata attached to a memory is validated to stay under 4096 serialized UTF-8 bytes to prevent oversized row bloat.",
+    "tags": ["validation", "metadata", "limits"],
+    "category": "behavior",
+    "importance": 0.5
+  },
+  {
+    "key": "mem-26",
+    "title": "Content truncation in embedding model",
+    "content": "The fastembed transformer truncates inputs beyond 256 tokens during vectorization, while the full 2000-character content remains stored in PostgreSQL.",
+    "tags": ["embeddings", "limits", "tokens"],
+    "category": "behavior",
+    "importance": 0.55
+  },
+  {
+    "key": "mem-27",
+    "title": "GIN index accelerates tag and full-text queries",
+    "content": "PostgreSQL GIN indexes are created on both the tags array column and the search_vector tsvector column for fast filtering.",
+    "tags": ["postgres", "gin", "indexing"],
+    "category": "architecture",
+    "importance": 0.65
+  },
+  {
+    "key": "mem-28",
+    "title": "XSS prevention in dashboard rendering",
+    "content": "The frontend must render all memory titles and contents as plain text without dangerouslySetInnerHTML to neutralize stored prompt or HTML injection.",
+    "tags": ["xss", "frontend", "security"],
+    "category": "security",
+    "importance": 0.85
+  },
+  {
+    "key": "mem-29",
+    "title": "Idempotent compaction via group hash",
+    "content": "Each compaction run computes a SHA-256 group_hash of sorted source memory IDs with a unique constraint per namespace to prevent duplicate summaries.",
+    "tags": ["compaction", "idempotency", "database"],
+    "category": "architecture",
+    "importance": 0.75
+  },
+  {
+    "key": "mem-30",
+    "title": "Least privilege database role separation",
+    "content": "Production deployments separate memora_migrations for schema DDL from memora_app which only holds SELECT, INSERT, UPDATE, and DELETE privileges.",
+    "tags": ["postgres", "rbac", "security"],
+    "category": "security",
+    "importance": 0.8
+  },
+  {
+    "key": "mem-31",
+    "title": "Tag validation rules on memories",
+    "content": "A memory may carry at most 20 non-empty tags, each capped at 50 characters in length.",
+    "tags": ["validation", "tags", "memories"],
+    "category": "behavior",
+    "importance": 0.45
+  },
+  {
+    "key": "mem-32",
+    "title": "Dependency vulnerability auditing",
+    "content": "Before release, pip-audit and npm audit are executed to identify known CVEs in Python and JavaScript packages.",
+    "tags": ["security", "audit", "dependencies"],
+    "category": "operations",
+    "importance": 0.7
+  }
+]
