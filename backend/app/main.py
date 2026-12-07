@@ -8,6 +8,7 @@ from app.api.health import router as health_router
 from app.api.keys import router as keys_router
 from app.api.memories import router as memories_router
 from app.api.namespaces import router as namespaces_router
+from app.api.pointers import router as pointers_router
 from app.api.search import router as search_router
 from app.api.session import router as session_router
 from app.config import Settings, get_settings
@@ -64,6 +65,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(keys_router)
     app.include_router(session_router)
     app.include_router(compaction_router)
+    app.include_router(pointers_router)
     app.include_router(search_router)
     app.include_router(memories_router)
     return app

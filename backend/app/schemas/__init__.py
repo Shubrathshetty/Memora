@@ -20,6 +20,7 @@ from app.schemas.memory import (
     MemoryUpdate,
 )
 from app.schemas.namespace import NamespaceCreate, NamespaceResponse
+from app.schemas.pointer import PointerCreate, PointerResponse
 from app.schemas.search import SearchRequest, SearchResponse, SearchResultItem
 
 __all__ = [
@@ -39,6 +40,8 @@ __all__ = [
     "MemoryUpdate",
     "NamespaceCreate",
     "NamespaceResponse",
+    "PointerCreate",
+    "PointerResponse",
     "SearchRequest",
     "SearchResponse",
     "SearchResultItem",

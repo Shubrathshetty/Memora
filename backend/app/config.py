@@ -24,6 +24,8 @@ class Settings(BaseSettings):
 
     cors_allowed_origins: str = "http://localhost:5173"
     max_request_body_bytes: int = 1_048_576
+    max_pointer_bytes: int = 524_288
+    default_pointer_ttl_seconds: int = 3600
 
     rate_limit_general: int | str = 120
     rate_limit_embedding: int | str = 30
