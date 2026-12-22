@@ -22,6 +22,7 @@ from app.schemas.memory import (
 from app.schemas.namespace import NamespaceCreate, NamespaceResponse
 from app.schemas.pointer import PointerCreate, PointerResponse
 from app.schemas.search import SearchRequest, SearchResponse, SearchResultItem
+from app.schemas.stats import NamespaceStatsResponse
 
 __all__ = [
     "ApiKeyCreate",
@@ -40,6 +41,7 @@ __all__ = [
     "MemoryUpdate",
     "NamespaceCreate",
     "NamespaceResponse",
+    "NamespaceStatsResponse",
     "PointerCreate",
     "PointerResponse",
     "SearchRequest",

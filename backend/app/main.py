@@ -11,6 +11,7 @@ from app.api.namespaces import router as namespaces_router
 from app.api.pointers import router as pointers_router
 from app.api.search import router as search_router
 from app.api.session import router as session_router
+from app.api.stats import router as stats_router
 from app.config import Settings, get_settings
 from app.database import Database
 from app.middleware.error_handler import ErrorEnvelopeMiddleware, register_exception_handlers
@@ -66,6 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(session_router)
     app.include_router(compaction_router)
     app.include_router(pointers_router)
+    app.include_router(stats_router)
     app.include_router(search_router)
     app.include_router(memories_router)
     return app
